@@ -1,34 +1,60 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHead, Section } from "../PageParts";
 import Captcha from "../Captcha";
-import { useStored } from "../useStored";
 
 type User = { email: string } | null;
-type Receipt = { ref: string; dtn: string; email: string; service: string } | null;
+type Receipt = { ref: string; dtn: string; email: string; service: string; subject: string; createdAt: string };
 
-function Login({ user, setUser }: { user: User; setUser: (u: User) => void }) {
+function Login({ user, onAuth }: { user: User; onAuth: (u: User) => void }) {
   const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function logout() {
+    await fetch("/api/auth", { method: "DELETE" });
+    onAuth(null);
+  }
+
   if (user)
     return (
       <div className="notice ok" role="status">
-        Signed in as <strong>{user.email}</strong>. <button className="btn secondary" onClick={() => setUser(null)}>Log out</button>
+        Signed in as <strong>{user.email}</strong>.{" "}
+        <button className="btn secondary" type="button" onClick={logout}>Log out</button>
       </div>
     );
+
   return (
-    <form className="form" noValidate onSubmit={(e) => {
-      e.preventDefault();
-      const f = new FormData(e.currentTarget);
-      const email = String(f.get("email")).trim();
-      if (!/^\S+@\S+\.\S+$/.test(email)) return setErr("Enter a valid email address.");
-      if (String(f.get("password")).length < 8) return setErr("Password must have at least 8 characters.");
-      setErr(""); setUser({ email });
-    }}>
-      <p className="muted">Public user log-in. First time? Entering a new email creates your demo account.</p>
+    <form
+      className="form"
+      noValidate
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const email = String(f.get("email") ?? "").trim();
+        const password = String(f.get("password") ?? "");
+        setBusy(true);
+        setErr("");
+        try {
+          const res = await fetch("/api/auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = (await res.json()) as { user?: User; error?: string };
+          if (!res.ok) return setErr(data.error ?? "Could not sign in.");
+          onAuth(data.user ?? null);
+        } catch {
+          setErr("Network error while signing in.");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <p className="muted">Public user log-in (server cookie session). First time? Entering a valid email and 8+ character password creates your session.</p>
       <div className="field"><label htmlFor="le">Email</label><input id="le" name="email" type="text" inputMode="email" autoComplete="username" /></div>
       <div className="field"><label htmlFor="lp">Password (min. 8 characters)</label><input id="lp" name="password" type="password" autoComplete="current-password" /></div>
       {err && <p role="alert" className="err">{err}</p>}
-      <button className="btn" type="submit">Log in</button>
+      <button className="btn" type="submit" disabled={busy}>{busy ? "Signing in…" : "Log in"}</button>
     </form>
   );
 }
@@ -38,23 +64,41 @@ function ApplicationForm({ user, onDone, kind }: { user: User; onDone: (r: Recei
   const [err, setErr] = useState("");
   const [sig, setSig] = useState("");
   const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+
   if (!user) return <p className="notice">Please log in above to use this online form.</p>;
   const isApp = kind === "app";
+
   return (
-    <form className="form" noValidate onSubmit={(e) => {
-      e.preventDefault();
-      const f = new FormData(e.currentTarget);
-      if (!String(f.get("subject")).trim()) return setErr(isApp ? "Enter the product or establishment name." : "Enter the product name.");
-      if (!ok) return setErr("Please answer the human check correctly.");
-      if (isApp && (sig.trim().length < 3 || !agree)) return setErr("Type your full name as e-signature and tick the agreement box.");
-      setErr("");
-      onDone({
-        ref: (isApp ? "APP-" : "ESB-") + Date.now().toString().slice(-8),
-        dtn: "DTN-" + Math.floor(1e9 + Math.random() * 9e9),
-        email: user.email,
-        service: String(f.get("service") ?? "eSumbong report"),
-      });
-    }}>
+    <form
+      className="form"
+      noValidate
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const subject = String(f.get("subject") ?? "").trim();
+        const service = String(f.get("service") ?? "eSumbong report");
+        if (!subject) return setErr(isApp ? "Enter the product or establishment name." : "Enter the product name.");
+        if (!ok) return setErr("Please answer the human check correctly.");
+        if (isApp && (sig.trim().length < 3 || !agree)) return setErr("Type your full name as e-signature and tick the agreement box.");
+        setErr("");
+        setBusy(true);
+        try {
+          const res = await fetch("/api/submissions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ kind, service, subject }),
+          });
+          const data = (await res.json()) as { submission?: Receipt; error?: string };
+          if (!res.ok || !data.submission) return setErr(data.error ?? "Submission failed.");
+          onDone(data.submission);
+        } catch {
+          setErr("Network error while submitting.");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
       {isApp && (
         <div className="field"><label htmlFor="sv">Service</label>
           <select id="sv" name="service"><option>License to Operate</option><option>Certificate of Product Registration</option><option>Product Notification</option></select>
@@ -72,24 +116,54 @@ function ApplicationForm({ user, onDone, kind }: { user: User; onDone: (r: Recei
       )}
       <Captcha onChange={setOk} />
       {err && <p role="alert" className="err">{err}</p>}
-      <button className="btn" type="submit">{isApp ? "Submit application" : "Send report"}</button>
+      <button className="btn" type="submit" disabled={busy}>{busy ? "Submitting…" : isApp ? "Submit application" : "Send report"}</button>
     </form>
   );
 }
 
 export default function EServices() {
-  const [user, setUser] = useStored<User>("user", null);
-  const [receipt, setReceipt] = useState<Receipt>(null);
+  const [user, setUser] = useState<User>(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [history, setHistory] = useState<Receipt[]>([]);
+
+  async function loadHistory() {
+    const res = await fetch("/api/submissions");
+    if (res.ok) {
+      const data = (await res.json()) as { items: Receipt[] };
+      setHistory(data.items);
+    }
+  }
+
+  useEffect(() => {
+    fetch("/api/auth")
+      .then((r) => r.json())
+      .then((d: { user: User }) => {
+        setUser(d.user);
+        if (d.user) loadHistory();
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <>
       <PageHead title="e-Services" sub="One-stop portal for licensing, registration, product notification and reporting." crumb="e-Services" />
-      <Section id="login" title="Log in"><Login user={user} setUser={setUser} /></Section>
+      <Section id="login" title="Log in">
+        <Login
+          user={user}
+          onAuth={(u) => {
+            setUser(u);
+            if (u) loadHistory();
+            else setHistory([]);
+          }}
+        />
+      </Section>
       {receipt ? (
         <Section id="confirm" title="Request confirmation">
           <div className="notice ok" role="status">
-            <strong>Your request was received.</strong>
+            <strong>Your request was received and recorded by the server.</strong>
             <dl className="result" style={{ border: 0 }}>
               <dt>Service</dt><dd>{receipt.service}</dd>
+              <dt>Subject</dt><dd>{receipt.subject}</dd>
               <dt>Reference number</dt><dd>{receipt.ref}</dd>
               <dt>Document Tracking Number</dt><dd>{receipt.dtn}</dd>
               <dt>Acknowledgment sent to</dt><dd>{receipt.email}</dd>
@@ -99,9 +173,39 @@ export default function EServices() {
         </Section>
       ) : (
         <>
-          <Section id="apply" title="Online application form"><ApplicationForm user={user} onDone={setReceipt} kind="app" /></Section>
-          <Section id="esumbong" title="eSumbong – report an unsafe product"><ApplicationForm user={user} onDone={setReceipt} kind="report" /></Section>
+          <Section id="apply" title="Online application form">
+            <ApplicationForm
+              user={user}
+              onDone={(r) => {
+                setReceipt(r);
+                loadHistory();
+              }}
+              kind="app"
+            />
+          </Section>
+          <Section id="esumbong" title="eSumbong – report an unsafe product">
+            <ApplicationForm
+              user={user}
+              onDone={(r) => {
+                setReceipt(r);
+                loadHistory();
+              }}
+              kind="report"
+            />
+          </Section>
         </>
+      )}
+      {user && history.length > 0 && (
+        <Section id="history" title="Your submitted requests">
+          <ul className="list">
+            {history.map((h) => (
+              <li key={h.ref}>
+                <strong>{h.service}: {h.subject}</strong>
+                <span>Ref: {h.ref} · {h.dtn}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
       <Section id="links" title="Related portals">
         <ul className="list">

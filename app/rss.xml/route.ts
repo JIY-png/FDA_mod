@@ -6,7 +6,8 @@ export const dynamic = "force-static";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function GET() {
-  const base = "http://localhost:3000";
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const base = process.env.NEXT_PUBLIC_SITE_URL || (host ? `https://${host}` : "http://localhost:3000");
   const items = [
     ...advisories.map((a) => ({ t: a.title, d: a.date, l: "/#bulletin" })),
     ...news.map((a) => ({ t: a.title, d: a.date, l: "/announcements" })),

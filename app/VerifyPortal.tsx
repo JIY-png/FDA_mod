@@ -1,6 +1,6 @@
 "use client";
-import { useId, useMemo, useRef, useState } from "react";
-import { products, type Product } from "./data";
+import { useEffect, useId, useRef, useState } from "react";
+import type { Product } from "./data";
 import { useStored } from "./useStored";
 import ReadAloud from "./ReadAloud";
 import { useLang } from "./i18n";
@@ -10,7 +10,8 @@ type State =
   | { kind: "loading" }
   | { kind: "results"; items: Product[] }
   | { kind: "empty"; query: string }
-  | { kind: "invalid" };
+  | { kind: "invalid" }
+  | { kind: "error"; message: string };
 
 const badge = { Valid: "ok", Expired: "bad", Suspended: "warn" } as const;
 
@@ -22,25 +23,45 @@ export default function VerifyPortal() {
   const [type, setType] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  const [suggestions, setSuggestions] = useState<Product[]>([]);
   const [state, setState] = useState<State>({ kind: "idle" });
   const [recent, setRecent] = useStored<string[]>("recent-verify-searches", []);
 
-  const suggestions = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return products.filter((p) => p.name.toLowerCase().includes(q) || p.regNo.toLowerCase().includes(q)).slice(0, 5);
-  }, [query]);
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ q, mode: "suggest" });
+        if (type) params.set("type", type);
+        const res = await fetch(`/api/products?${params}`, { signal: ctrl.signal });
+        if (res.ok) {
+          const data = (await res.json()) as { items: Product[] };
+          setSuggestions(data.items);
+        }
+      } catch {}
+    }, 150);
+    return () => {
+      clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [query, type]);
 
   function resetSearch() {
     setQuery("");
     setType("");
     setOpen(false);
     setActive(-1);
+    setSuggestions([]);
     setState({ kind: "idle" });
     inputRef.current?.focus();
   }
 
-  function search(q = query) {
+  async function search(q = query) {
     const term = q.trim();
     if (term.length < 2) {
       setState({ kind: "invalid" });
@@ -49,12 +70,16 @@ export default function VerifyPortal() {
     setOpen(false);
     setState({ kind: "loading" });
     setRecent((prev) => [term, ...prev.filter((item) => item.toLowerCase() !== term.toLowerCase())].slice(0, 5));
-    setTimeout(() => {
-      const items = products.filter(
-        (p) => (!type || p.type === type) && (p.name.toLowerCase().includes(term.toLowerCase()) || p.regNo.toLowerCase() === term.toLowerCase())
-      );
-      setState(items.length ? { kind: "results", items } : { kind: "empty", query: term });
-    }, 700);
+    try {
+      const params = new URLSearchParams({ q: term });
+      if (type) params.set("type", type);
+      const res = await fetch(`/api/products?${params}`);
+      if (!res.ok) throw new Error("Failed to reach verification service.");
+      const data = (await res.json()) as { items: Product[] };
+      setState(data.items.length ? { kind: "results", items: data.items } : { kind: "empty", query: term });
+    } catch {
+      setState({ kind: "error", message: "Could not reach the verification API. Please try again." });
+    }
   }
 
   function onKey(e: React.KeyboardEvent) {
@@ -157,6 +182,7 @@ export default function VerifyPortal() {
         {state.kind === "loading" && <span><span className="spinner" aria-hidden="true" />{t("searching")}</span>}
         {state.kind === "results" && <strong>{state.items.length} {t("recordsFound")}</strong>}
         {state.kind === "invalid" && <span id={`${id}-err`} style={{ color: "var(--red)", fontWeight: 700 }}>{t("invalidQuery")}</span>}
+        {state.kind === "error" && <span style={{ color: "var(--red)", fontWeight: 700 }}>{state.message}</span>}
       </div>
 
       {state.kind === "results" && (
