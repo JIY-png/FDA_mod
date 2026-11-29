@@ -1,12 +1,7 @@
-import Link from "next/link";
-
-export function PageHead({ title, sub, crumb }: { title: string; sub?: string; crumb?: string }) {
+export function PageHead({ title, sub }: { title: string; sub?: string; crumb?: string }) {
   return (
     <div className="pagehead">
       <div className="container">
-        <nav aria-label="Breadcrumb" className="crumb">
-          <Link href="/">Home</Link> <span aria-hidden="true">›</span> <span aria-current="page">{crumb ?? title}</span>
-        </nav>
         <h1>{title}</h1>
         {sub && <p>{sub}</p>}
       </div>
