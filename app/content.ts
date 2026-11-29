@@ -16,6 +16,7 @@ export const pages = [
   { href: "/blog", title: "Blog", desc: "Stories from the FDA community" },
   { href: "/alerts", title: "Email alerts and RSS", desc: "Subscribe to consultation alerts and news feed" },
   { href: "/privacy", title: "Privacy Policy", desc: "Data Privacy Act of 2012 notice" },
+  { href: "/accessibility", title: "Accessibility Statement", desc: "WCAG 2.1 AA features, keyboard shortcuts, screen-reader guide and PWD contact" },
   { href: "/sitemap-page", title: "Site Map", desc: "All pages in one list" },
   { href: "/search", title: "Search", desc: "Search the whole site" },
 ];
@@ -111,4 +112,15 @@ export const charter = [
   { service: "Certificate of Product Registration", req: "Application form, product label, technical documents", fee: "₱ 500 – 6,000 (sample)", time: "30 working days" },
   { service: "Product Notification (Cosmetics)", req: "Notification form, product label", fee: "₱ 500 (sample)", time: "7 working days" },
   { service: "Certificate of Free Sale", req: "Request letter, copy of registration", fee: "₱ 300 (sample)", time: "5 working days" },
+];
+
+export const shortcuts = [
+  { keys: "/", desc: "Focus the site search box" },
+  { keys: "?", desc: "Open or close this keyboard shortcuts guide" },
+  { keys: "Alt + 0", desc: "Go to the Home page" },
+  { keys: "Alt + 1", desc: "Jump to Verify a health product" },
+  { keys: "Alt + 2", desc: "Jump to Services" },
+  { keys: "Alt + 3", desc: "Jump to Latest Advisories" },
+  { keys: "Alt + A", desc: "Open the Accessibility Statement page" },
+  { keys: "Esc", desc: "Close open dialogs or search suggestions" },
 ];

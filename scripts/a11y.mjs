@@ -3,7 +3,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 const axe = fs.readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 const base = process.env.BASE ?? "http://localhost:3000";
-const routes = ["/", "/about", "/transparency", "/citizens-charter", "/announcements", "/downloads", "/archives", "/faqs", "/careers", "/bids", "/contact", "/eservices", "/participate", "/blog", "/alerts", "/privacy", "/sitemap-page", "/search?q=drug", "/nope"];
+const routes = ["/", "/about", "/transparency", "/citizens-charter", "/announcements", "/downloads", "/archives", "/faqs", "/careers", "/bids", "/contact", "/eservices", "/participate", "/blog", "/alerts", "/privacy", "/accessibility", "/sitemap-page", "/search?q=drug", "/nope"];
 const browser = await chromium.launch({ channel: "chrome" });
 let total = 0;
 for (const vp of [{ width: 1280, height: 800 }, { width: 360, height: 740 }]) {

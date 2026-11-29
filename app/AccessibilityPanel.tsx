@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Accessibility, RotateCcw, X } from "lucide-react";
+import { Accessibility, Keyboard, RotateCcw, X } from "lucide-react";
+import ReadAloud from "./ReadAloud";
 
 type Prefs = {
   highContrast: boolean;
@@ -39,12 +40,16 @@ const options: { key: keyof Prefs; label: string; desc: string }[] = [
   },
 ];
 
-export default function AccessibilityPanel() {
+const FOCUSABLE =
+  'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
+export default function AccessibilityPanel({ onOpenShortcuts }: { onOpenShortcuts?: () => void }) {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(defaultPrefs);
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -68,10 +73,28 @@ export default function AccessibilityPanel() {
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setOpen(false);
         triggerRef.current?.focus();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const nodes = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+        if (nodes.length === 0) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -121,6 +144,7 @@ export default function AccessibilityPanel() {
           }}
         >
           <div
+            ref={dialogRef}
             id="a11y-panel"
             className="a11y-dialog"
             role="dialog"
@@ -144,6 +168,16 @@ export default function AccessibilityPanel() {
             </p>
 
             <div className="a11y-list">
+              <div className="a11y-item">
+                <div>
+                  <strong>Read page aloud</strong>
+                  <p className="muted" style={{ margin: ".15rem 0 0", fontSize: ".92rem" }}>
+                    Listen to the current page content using your browser&apos;s speech voice.
+                  </p>
+                </div>
+                <ReadAloud label="Listen" />
+              </div>
+
               {options.map((opt) => {
                 const on = prefs[opt.key];
                 return (
@@ -169,6 +203,19 @@ export default function AccessibilityPanel() {
             </div>
 
             <div className="a11y-foot">
+              {onOpenShortcuts && (
+                <button
+                  type="button"
+                  className="btn secondary theme-btn"
+                  onClick={() => {
+                    setOpen(false);
+                    onOpenShortcuts();
+                  }}
+                >
+                  <Keyboard size={18} aria-hidden="true" />
+                  <span>Keyboard shortcuts (?)</span>
+                </button>
+              )}
               <button type="button" className="btn secondary theme-btn" onClick={resetAll} disabled={activeCount === 0}>
                 <RotateCcw size={18} aria-hidden="true" />
                 <span>Reset options</span>

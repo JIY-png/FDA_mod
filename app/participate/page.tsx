@@ -173,10 +173,26 @@ export default function Participate() {
       <Section id="chat" title="Chat room"><ChatRoom /></Section>
       <Section id="webcast" title="Webcast">
         <p>Next live webcast: <strong>2026-12-16, 10:00 AM PST</strong> – Medical device registration updates.</p>
-        <video className="video" controls preload="none" aria-label="FDA webcast player (no stream is live in this prototype)">
-          <track kind="captions" srcLang="en" label="English" />
+        <div className="notice ok" style={{ marginBottom: "1rem" }}>
+          <strong>Captions &amp; accessibility notice:</strong> Live closed captions (English) and a full text transcript are provided for every FDA webcast so deaf and hard-of-hearing participants can follow along.
+        </div>
+        <video className="video" controls preload="none" aria-label="FDA webcast player (sample captions included; no live stream in this prototype)">
+          <track
+            kind="captions"
+            srcLang="en"
+            label="English captions"
+            default
+            src={"data:text/vtt;charset=utf-8," + encodeURIComponent("WEBVTT\n\n00:00:00.000 --> 00:00:06.000\nWelcome to the FDA Philippines stakeholder webcast on medical device registration updates.\n\n00:00:06.500 --> 00:00:13.000\nToday we will cover document requirements, processing times, and how to verify registered devices online.\n")}
+          />
         </video>
-        <p className="muted">Live captions and a transcript are provided for every webcast.</p>
+        <details style={{ marginTop: "1rem", maxWidth: 720 }}>
+          <summary>Read webcast transcript (sample)</summary>
+          <div style={{ paddingBottom: ".75rem" }}>
+            <p><strong>[00:00] FDA Moderator:</strong> Good morning and welcome to the Food and Drug Administration Philippines stakeholder webcast on medical device registration updates.</p>
+            <p><strong>[00:15] CDRRHR Representative:</strong> Thank you for joining us. In this session, we will walk through the updated checklist for Class A and Class B medical devices, expected processing times under the Citizen&apos;s Charter, and how consumers can check device registration status using the Verification Portal.</p>
+            <p><strong>[00:45] FDA Moderator:</strong> If you have questions during the session, you may submit them through the consultation comment box or the help chat room on this page. A complete written summary will also be published under Results of citizen feedback.</p>
+          </div>
+        </details>
       </Section>
       <Section id="more" title="More ways to take part">
         <ul className="list">

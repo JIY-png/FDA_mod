@@ -2,6 +2,7 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { products, type Product } from "./data";
 import { useStored } from "./useStored";
+import ReadAloud from "./ReadAloud";
 
 type State =
   | { kind: "idle" }
@@ -166,10 +167,20 @@ export default function VerifyPortal() {
               </dl>
             </article>
           ))}
-          <div style={{ marginTop: "1rem" }}>
+          <div className="row" style={{ marginTop: "1rem" }}>
             <button type="button" className="btn secondary" onClick={resetSearch}>
               Verify another product
             </button>
+            <ReadAloud
+              compact
+              label="Read results aloud"
+              text={state.items
+                .map(
+                  (p) =>
+                    `${p.name}. Status: ${p.status}. Registration number: ${p.regNo}. Type: ${p.type}. Company: ${p.company}. Valid until: ${p.validUntil}.`
+                )
+                .join(" ")}
+            />
           </div>
         </>
       )}

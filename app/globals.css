@@ -280,7 +280,26 @@ main:focus { outline: none; }
 .a11y-foot {
   display: flex;
   justify-content: flex-end;
+  gap: .6rem;
+  flex-wrap: wrap;
   margin-top: 1rem;
+}
+.read-aloud {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+.kbd {
+  display: inline-block;
+  padding: .1rem .45rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--heading);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .9rem;
+  font-weight: 700;
 }
 
 /* High contrast mode (AAA-level contrast, retains FDA green/yellow-lime identity) */

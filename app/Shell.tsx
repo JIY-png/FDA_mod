@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useLang, type Key } from "./i18n";
 import AccessibilityPanel from "./AccessibilityPanel";
+import KeyboardShortcuts from "./KeyboardShortcuts";
+import ReadAloud from "./ReadAloud";
 
 type TextSize = "normal" | "large" | "xlarge";
 
@@ -41,6 +43,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const { t, lang, setLang } = useLang();
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>("normal");
   const [dark, setDark] = useState(false);
 
@@ -105,7 +108,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
                 <span>{dark ? "Light" : "Dark"}</span>
               </button>
-              <AccessibilityPanel />
+              <ReadAloud />
+              <AccessibilityPanel onOpenShortcuts={() => setShortcutsOpen(true)} />
             </div>
           </div>
         </div>
@@ -128,6 +132,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
       <nav aria-label="Back to top"><a className="totop" href="#main">Back to top ↑</a></nav>
+      <KeyboardShortcuts open={shortcutsOpen} setOpen={setShortcutsOpen} />
       <footer>
         <div className="container fgrid">
           <div>
@@ -148,6 +153,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <h2>Quick links</h2>
             <ul>
               <li><Link href="/sitemap-page">Site Map</Link></li>
+              <li><Link href="/accessibility">Accessibility Statement</Link></li>
               <li><Link href="/citizens-charter">Citizen&apos;s Charter</Link></li>
               <li><Link href="/faqs">FAQs</Link></li>
               <li><Link href="/careers">Careers</Link></li>
