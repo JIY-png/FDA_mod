@@ -146,10 +146,39 @@ function Consultation() {
   );
 }
 
+const toc = [
+  { href: "#policy", label: "Policy" },
+  { href: "#calendar", label: "Calendar" },
+  { href: "#archive", label: "Archived activities" },
+  { href: "#consultation", label: "Drafts & voting" },
+  { href: "#results", label: "Feedback results" },
+  { href: "#qa", label: "Q&A archive" },
+  { href: "#forum", label: "Discussion forum" },
+  { href: "#poll", label: "Opinion poll" },
+  { href: "#survey", label: "Satisfaction survey" },
+  { href: "#chat", label: "Chat room" },
+  { href: "#webcast", label: "Webcast" },
+  { href: "#more", label: "More ways" },
+];
+
 export default function Participate() {
   return (
     <>
       <PageHead title="e-Participation" sub="Have your say: consultations, forum, polls, survey, chat and webcasts." />
+      <section className="block alt" style={{ paddingBlock: "1.25rem" }} aria-label="Jump to section">
+        <div className="container">
+          <nav aria-label="On this page" className="toc">
+            <strong className="toc-title">On this page:</strong>
+            <ul>
+              {toc.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
       <Section id="policy" title="e-Participation policy">
         <p>The FDA commits to transparent, inclusive and timely engagement with citizens. We publish drafts for comment, consider every comment, and publish our response. Participation tools on this page are open to everyone; moderated according to the <Link href="/privacy">Privacy Policy</Link>.</p>
       </Section>

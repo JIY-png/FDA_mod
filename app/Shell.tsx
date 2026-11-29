@@ -116,7 +116,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <div className="navbar">
           <div className="container menubtn">
             <button className="btn" aria-expanded={open} aria-controls="mainnav" onClick={() => setOpen(!open)}>
-              {open ? "Close menu" : "Menu"}
+              {open ? t("closeMenu") : t("menu")}
             </button>
           </div>
           <nav aria-label="Main" className="container" id="mainnav" data-open={open}>
@@ -131,7 +131,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
-      <nav aria-label="Back to top"><a className="totop" href="#main">Back to top ↑</a></nav>
+      <nav aria-label="Back to top"><a className="totop" href="#main">{t("backToTop")} ↑</a></nav>
       <KeyboardShortcuts open={shortcutsOpen} setOpen={setShortcutsOpen} />
       <footer>
         <div className="container fgrid">
@@ -150,7 +150,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div>
-            <h2>Quick links</h2>
+            <h2>{t("quickLinks")}</h2>
             <ul>
               <li><Link href="/sitemap-page">Site Map</Link></li>
               <li><Link href="/accessibility">Accessibility Statement</Link></li>
@@ -164,7 +164,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div>
-            <h2>Government links</h2>
+            <h2>{t("govLinks")}</h2>
             <ul>
               <li><a href="https://www.gov.ph" rel="noopener">GOVPH</a></li>
               <li><a href="https://doh.gov.ph" rel="noopener">Department of Health</a></li>

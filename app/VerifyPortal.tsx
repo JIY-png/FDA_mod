@@ -3,17 +3,19 @@ import { useId, useMemo, useRef, useState } from "react";
 import { products, type Product } from "./data";
 import { useStored } from "./useStored";
 import ReadAloud from "./ReadAloud";
+import { useLang } from "./i18n";
 
 type State =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "results"; items: Product[] }
   | { kind: "empty"; query: string }
-  | { kind: "invalid"; message: string };
+  | { kind: "invalid" };
 
 const badge = { Valid: "ok", Expired: "bad", Suspended: "warn" } as const;
 
 export default function VerifyPortal() {
+  const { t } = useLang();
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -41,7 +43,7 @@ export default function VerifyPortal() {
   function search(q = query) {
     const term = q.trim();
     if (term.length < 2) {
-      setState({ kind: "invalid", message: "Please enter at least 2 characters of the product name or registration number." });
+      setState({ kind: "invalid" });
       return;
     }
     setOpen(false);
@@ -74,17 +76,17 @@ export default function VerifyPortal() {
       onSubmit={(e) => { e.preventDefault(); search(); }}
       noValidate
     >
-      <h2 id={`${id}-h`}>Verify a health product</h2>
-      <p className="hint">Check if a drug, food, cosmetic or medical device is registered with the FDA.</p>
+      <h2 id={`${id}-h`}>{t("verifyTitle")}</h2>
+      <p className="hint">{t("verifyHint")}</p>
       <div className="row">
         <div className="field">
-          <label htmlFor={`${id}-q`}>Product name or registration number</label>
+          <label htmlFor={`${id}-q`}>{t("verifyQueryLabel")}</label>
           <input
             ref={inputRef}
             id={`${id}-q`}
             type="text"
             value={query}
-            placeholder="e.g. Paracetamol or DR-XY12345"
+            placeholder={t("verifyPlaceholder")}
             autoComplete="off"
             role="combobox"
             aria-expanded={open && suggestions.length > 0}
@@ -114,18 +116,21 @@ export default function VerifyPortal() {
           )}
         </div>
         <div className="field" style={{ flex: "0 1 200px" }}>
-          <label htmlFor={`${id}-t`}>Product type</label>
+          <label htmlFor={`${id}-t`}>{t("verifyTypeLabel")}</label>
           <select id={`${id}-t`} value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="">All types</option>
-            <option>Drug</option><option>Food</option><option>Cosmetic</option><option>Medical Device</option>
+            <option value="">{t("allTypes")}</option>
+            <option value="Drug">{t("typeDrug")}</option>
+            <option value="Food">{t("typeFood")}</option>
+            <option value="Cosmetic">{t("typeCosmetic")}</option>
+            <option value="Medical Device">{t("typeDevice")}</option>
           </select>
         </div>
-        <button className="btn" type="submit" disabled={state.kind === "loading"}>Verify product</button>
+        <button className="btn" type="submit" disabled={state.kind === "loading"}>{t("verifyBtn")}</button>
       </div>
 
       {recent.length > 0 && (
         <div className="recent" aria-label="Recent searches">
-          <span className="recent-label">Recent searches:</span>
+          <span className="recent-label">{t("recentLabel")}</span>
           <div className="recent-list">
             {recent.map((term) => (
               <button
@@ -142,16 +147,16 @@ export default function VerifyPortal() {
               className="link-btn"
               onClick={() => setRecent([])}
             >
-              Clear recent
+              {t("clearRecent")}
             </button>
           </div>
         </div>
       )}
 
       <div className="status" role="status" aria-live="polite">
-        {state.kind === "loading" && <span><span className="spinner" aria-hidden="true" />Searching FDA records…</span>}
-        {state.kind === "results" && <strong>{state.items.length} record(s) found.</strong>}
-        {state.kind === "invalid" && <span id={`${id}-err`} style={{ color: "var(--red)", fontWeight: 700 }}>{state.message}</span>}
+        {state.kind === "loading" && <span><span className="spinner" aria-hidden="true" />{t("searching")}</span>}
+        {state.kind === "results" && <strong>{state.items.length} {t("recordsFound")}</strong>}
+        {state.kind === "invalid" && <span id={`${id}-err`} style={{ color: "var(--red)", fontWeight: 700 }}>{t("invalidQuery")}</span>}
       </div>
 
       {state.kind === "results" && (
@@ -160,20 +165,20 @@ export default function VerifyPortal() {
             <article className="result" key={p.regNo}>
               <h3 style={{ margin: 0 }}>{p.name} <span className={`badge ${badge[p.status]}`}>{p.status}</span></h3>
               <dl>
-                <dt>Registration no.</dt><dd>{p.regNo}</dd>
-                <dt>Type</dt><dd>{p.type}</dd>
-                <dt>Company</dt><dd>{p.company}</dd>
-                <dt>Valid until</dt><dd>{p.validUntil}</dd>
+                <dt>{t("regNo")}</dt><dd>{p.regNo}</dd>
+                <dt>{t("type")}</dt><dd>{p.type}</dd>
+                <dt>{t("company")}</dt><dd>{p.company}</dd>
+                <dt>{t("validUntil")}</dt><dd>{p.validUntil}</dd>
               </dl>
             </article>
           ))}
           <div className="row" style={{ marginTop: "1rem" }}>
             <button type="button" className="btn secondary" onClick={resetSearch}>
-              Verify another product
+              {t("verifyAnother")}
             </button>
             <ReadAloud
               compact
-              label="Read results aloud"
+              label={t("readResults")}
               text={state.items
                 .map(
                   (p) =>
@@ -187,16 +192,16 @@ export default function VerifyPortal() {
 
       {state.kind === "empty" && (
         <div className="notice" role="alert">
-          <strong>No registered product matches “{state.query}”.</strong>
-          <p style={{ margin: ".25rem 0 0" }}>This could mean the product is not registered, or the spelling differs. Try:</p>
+          <strong>{t("noMatchPrefix")} “{state.query}”.</strong>
+          <p style={{ margin: ".25rem 0 0" }}>{t("noMatchHint")}</p>
           <ul>
-            <li>Checking the spelling or using only the brand or generic name.</li>
-            <li>Entering the registration number printed on the label.</li>
-            <li>Selecting “All types” in the product filter.</li>
-            <li>If you still find nothing, <a href="#report">report the product</a> — it may be unregistered.</li>
+            <li>{t("tip1")}</li>
+            <li>{t("tip2")}</li>
+            <li>{t("tip3")}</li>
+            <li>{t("tip4Start")} <a href="#report">{t("tip4Link")}</a> {t("tip4End")}</li>
           </ul>
           <button type="button" className="btn secondary" style={{ marginTop: ".75rem" }} onClick={resetSearch}>
-            Verify another product
+            {t("verifyAnother")}
           </button>
         </div>
       )}

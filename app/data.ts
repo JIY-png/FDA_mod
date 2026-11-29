@@ -1,4 +1,4 @@
-﻿// Sample/mock data for the non-production prototype.
+// Sample/mock data for the non-production prototype.
 export type Product = {
   regNo: string;
   name: string;
@@ -17,12 +17,54 @@ export const products: Product[] = [
 ];
 
 export const services = [
-  { icon: "Pill", title: "Drugs & Medicines", text: "Registration, licensing and guidelines for pharmaceutical products." },
-  { icon: "Utensils", title: "Food Products", text: "Food supplements, processed food and food establishment licensing." },
-  { icon: "SprayCan", title: "Cosmetics", text: "Notification and safety requirements for cosmetic products." },
-  { icon: "Stethoscope", title: "Medical Devices", text: "Device registration, classification and in-vitro diagnostics." },
-  { icon: "FlaskConical", title: "Household Hazardous Substances", text: "Rules for urban pesticides and toxic household products." },
-  { icon: "ClipboardList", title: "Citizen's Charter", text: "Service requirements, fees and processing times in plain language." },
+  {
+    icon: "Pill",
+    href: "/citizens-charter#drugs",
+    title: "Drugs & Medicines",
+    filTitle: "Mga Gamot",
+    text: "Registration, licensing and guidelines for pharmaceutical products.",
+    filText: "Rehistrasyon, paglilisensya at mga gabay para sa mga produktong parmasyutiko.",
+  },
+  {
+    icon: "Utensils",
+    href: "/citizens-charter#food",
+    title: "Food Products",
+    filTitle: "Mga Produktong Pagkain",
+    text: "Food supplements, processed food and food establishment licensing.",
+    filText: "Mga food supplement, naprosesong pagkain at lisensya ng mga establisimyento ng pagkain.",
+  },
+  {
+    icon: "SprayCan",
+    href: "/citizens-charter#cosmetics",
+    title: "Cosmetics",
+    filTitle: "Mga Kosmetiko",
+    text: "Notification and safety requirements for cosmetic products.",
+    filText: "Notipikasyon at mga patakaran sa kaligtasan para sa mga produktong kosmetiko.",
+  },
+  {
+    icon: "Stethoscope",
+    href: "/citizens-charter#devices",
+    title: "Medical Devices",
+    filTitle: "Mga Kagamitang Medikal",
+    text: "Device registration, classification and in-vitro diagnostics.",
+    filText: "Rehistrasyon ng kagamitang medikal, klasipikasyon at in-vitro diagnostics.",
+  },
+  {
+    icon: "FlaskConical",
+    href: "/citizens-charter#household",
+    title: "Household Hazardous Substances",
+    filTitle: "Mga Mapanganib na Produktong Pambahay",
+    text: "Rules for urban pesticides and toxic household products.",
+    filText: "Mga alituntunin para sa mga pestisidyo at nakalalasong produktong pambahay.",
+  },
+  {
+    icon: "ClipboardList",
+    href: "/citizens-charter#charter",
+    title: "Citizen's Charter",
+    filTitle: "Citizen's Charter",
+    text: "Service requirements, fees and processing times in plain language.",
+    filText: "Mga kinakailangan sa serbisyo, bayarin at oras ng pagproseso sa simpleng wika.",
+  },
 ];
 
 export type Advisory = { id: number; date: string; title: string; category: "Drugs" | "Food" | "Cosmetics" | "Devices"; kind: "Advisory" | "Issuance" };

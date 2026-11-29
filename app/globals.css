@@ -301,6 +301,44 @@ main:focus { outline: none; }
   font-size: .9rem;
   font-weight: 700;
 }
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+}
+.toc-title {
+  color: var(--heading);
+  font-size: .95rem;
+}
+.toc ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border: 2px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--heading);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .92rem;
+}
+.toc a:hover {
+  border-color: var(--heading);
+  background: var(--blue-light);
+}
+[id] {
+  scroll-margin-top: 7.5rem;
+}
 
 /* High contrast mode (AAA-level contrast, retains FDA green/yellow-lime identity) */
 html[data-contrast="high"] {

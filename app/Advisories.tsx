@@ -1,17 +1,27 @@
 "use client";
 import { useState } from "react";
 import { advisories } from "./data";
+import { useLang, type Key } from "./i18n";
 
-const cats = ["All", "Drugs", "Food", "Cosmetics", "Devices"] as const;
+const cats: { value: "All" | "Drugs" | "Food" | "Cosmetics" | "Devices"; key: Key }[] = [
+  { value: "All", key: "catAll" },
+  { value: "Drugs", key: "catDrugs" },
+  { value: "Food", key: "catFood" },
+  { value: "Cosmetics", key: "catCosmetics" },
+  { value: "Devices", key: "catDevices" },
+];
 
 export default function Advisories() {
-  const [cat, setCat] = useState<(typeof cats)[number]>("All");
+  const { t } = useLang();
+  const [cat, setCat] = useState<(typeof cats)[number]["value"]>("All");
   const items = advisories.filter((a) => cat === "All" || a.category === cat);
   return (
     <>
       <div className="chips" role="group" aria-label="Filter by category">
         {cats.map((c) => (
-          <button key={c} className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
+          <button key={c.value} type="button" className="chip" aria-pressed={cat === c.value} onClick={() => setCat(c.value)}>
+            {t(c.key)}
+          </button>
         ))}
       </div>
       <ul className="list" aria-live="polite">
@@ -21,7 +31,7 @@ export default function Advisories() {
             <a href="#">{a.title}</a>
           </li>
         ))}
-        {items.length === 0 && <li>No items in this category.</li>}
+        {items.length === 0 && <li>{t("noItems")}</li>}
       </ul>
     </>
   );
