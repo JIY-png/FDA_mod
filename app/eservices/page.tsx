@@ -248,46 +248,50 @@ function ServiceForm({ onDone, kind }: { onDone: (r: Receipt) => void; kind: "ap
         <label htmlFor={`d-${kind}`}>{isApp ? "Additional notes (optional)" : "Details (where bought, batch number, adverse effect)"}</label>
         <textarea id={`d-${kind}`} name="details" rows={4} />
       </div>
-      {!isApp && (
-        <div className="field">
-          <label htmlFor="report-photo">Photo of product, label, or receipt (optional)</label>
-          <div className="upload-box">
-            <input
-              id="report-photo"
-              type="file"
-              accept="image/*"
-              aria-describedby="report-photo-hint"
-              onChange={onPhotoChange}
-            />
-            <small id="report-photo-hint" className="muted" style={{ display: "flex", alignItems: "center", gap: ".35rem" }}>
-              <ImagePlus size={16} aria-hidden="true" />
-              JPG, PNG, or WebP up to 5 MB. Helps FDA inspectors verify the label.
-            </small>
-            {photo && (
-              <div className="upload-preview">
-                <img src={photo.url} alt={`Preview of attached photo: ${photo.name}`} />
-                <div className="upload-meta">
-                  <strong>{photo.name}</strong>
-                  <span className="muted">{photo.size}</span>
-                </div>
-                <button
-                  type="button"
-                  className="chip tool-chip theme-btn"
-                  onClick={() => {
-                    URL.revokeObjectURL(photo.url);
-                    setPhoto(null);
-                    const input = document.getElementById("report-photo") as HTMLInputElement | null;
-                    if (input) input.value = "";
-                  }}
-                >
-                  <X size={16} aria-hidden="true" />
-                  <span>Remove</span>
-                </button>
+      <div className="field">
+        <label htmlFor={`photo-${kind}`}>
+          {isApp
+            ? "Photo of product label, packaging, or facility (optional)"
+            : "Photo of product, label, or receipt (optional)"}
+        </label>
+        <div className="upload-box">
+          <input
+            id={`photo-${kind}`}
+            type="file"
+            accept="image/*"
+            aria-describedby={`photo-hint-${kind}`}
+            onChange={onPhotoChange}
+          />
+          <small id={`photo-hint-${kind}`} className="muted" style={{ display: "flex", alignItems: "center", gap: ".35rem" }}>
+            <ImagePlus size={16} aria-hidden="true" />
+            {isApp
+              ? "JPG, PNG, or WebP up to 5 MB. Attach a clear photo of your product label or establishment."
+              : "JPG, PNG, or WebP up to 5 MB. Helps FDA inspectors verify the label."}
+          </small>
+          {photo && (
+            <div className="upload-preview">
+              <img src={photo.url} alt={`Preview of attached photo: ${photo.name}`} />
+              <div className="upload-meta">
+                <strong>{photo.name}</strong>
+                <span className="muted">{photo.size}</span>
               </div>
-            )}
-          </div>
+              <button
+                type="button"
+                className="chip tool-chip theme-btn"
+                onClick={() => {
+                  URL.revokeObjectURL(photo.url);
+                  setPhoto(null);
+                  const input = document.getElementById(`photo-${kind}`) as HTMLInputElement | null;
+                  if (input) input.value = "";
+                }}
+              >
+                <X size={16} aria-hidden="true" />
+                <span>Remove</span>
+              </button>
+            </div>
+          )}
         </div>
-      )}
+      </div>
       {isApp && (
         <fieldset>
           <legend>Electronic Signature (RA 8792)</legend>
