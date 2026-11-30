@@ -80,7 +80,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <header className="site-header">
         <div className="container">
           <Link className="brand" href="/">
-            <span className="brand-mark" aria-hidden="true">FDA</span>
+            <img className="brand-logo" src="/images/fda-logo.svg" alt="" width={112} height={48} />
             <span><strong>Food and Drug Administration</strong><span>Philippines</span></span>
           </Link>
           <div className="tools">
@@ -180,6 +180,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <p>
             Research prototype for “Web Accessibility Audit and Heuristic Evaluation of the Official Philippine FDA Website”,
             Davao del Norte State College. Not affiliated with or deployed on www.fda.gov.ph. Sample data only. Served over HTTPS (SSL/TLS) when deployed.
+            Logo:{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Food_and_Drug_Administration_(FDA)_Philippines.svg" rel="noopener">
+              Food and Drug Administration (Philippines)
+            </a>
+            , Public domain, via Wikimedia Commons.
           </p>
         </div>
       </footer>

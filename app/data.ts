@@ -19,6 +19,7 @@ export const products: Product[] = [
 export const services = [
   {
     icon: "Pill",
+    img: "/images/service-drugs.svg",
     href: "/citizens-charter#drugs",
     title: "Drugs & Medicines",
     filTitle: "Mga Gamot",
@@ -27,6 +28,7 @@ export const services = [
   },
   {
     icon: "Utensils",
+    img: "/images/service-food.svg",
     href: "/citizens-charter#food",
     title: "Food Products",
     filTitle: "Mga Produktong Pagkain",
@@ -35,6 +37,7 @@ export const services = [
   },
   {
     icon: "SprayCan",
+    img: "/images/service-cosmetics.svg",
     href: "/citizens-charter#cosmetics",
     title: "Cosmetics",
     filTitle: "Mga Kosmetiko",
@@ -43,6 +46,7 @@ export const services = [
   },
   {
     icon: "Stethoscope",
+    img: "/images/service-devices.svg",
     href: "/citizens-charter#devices",
     title: "Medical Devices",
     filTitle: "Mga Kagamitang Medikal",
@@ -51,6 +55,7 @@ export const services = [
   },
   {
     icon: "FlaskConical",
+    img: "/images/service-household.svg",
     href: "/citizens-charter#household",
     title: "Household Hazardous Substances",
     filTitle: "Mga Mapanganib na Produktong Pambahay",
@@ -59,6 +64,7 @@ export const services = [
   },
   {
     icon: "ClipboardList",
+    img: "/images/service-charter.svg",
     href: "/citizens-charter#charter",
     title: "Citizen's Charter",
     filTitle: "Citizen's Charter",

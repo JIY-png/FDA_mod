@@ -83,6 +83,8 @@ a:hover { color: var(--link-hover); }
 .site-header { background: var(--surface); border-bottom: 4px solid var(--accent); position: sticky; top: 0; z-index: 50; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--heading); }
+.brand-logo { height: 46px; width: auto; display: block; object-fit: contain; }
+html[data-theme="dark"] .brand-logo { background: #ffffff; padding: 4px 8px; border-radius: 8px; }
 .brand-mark { width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; border: 3px solid var(--accent); }
 .brand .brand-mark { color: #fff; }
 .brand strong { display: block; line-height: 1.1; font-size: 1.15rem; }
@@ -338,6 +340,245 @@ main:focus { outline: none; }
 }
 [id] {
   scroll-margin-top: 7.5rem;
+}
+
+/* ---- Editorial photography layouts ---- */
+.hero-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+.hero-media {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .25);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+  aspect-ratio: 16 / 10;
+}
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.report-split {
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem;
+}
+.report-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.media-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.feature-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.feature-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.feature-figure figcaption {
+  padding: .75rem 1rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.blog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+.blog-card {
+  padding: 0;
+  overflow: hidden;
+}
+.blog-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.blog-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+@media (max-width: 760px) {
+  .hero-top,
+  .report-split,
+  .media-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- FDA 3-column Regulatory Updates (Issuances / Drafts / Bids) ---- */
+.updates-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.update-col {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.update-bar {
+  background: var(--navy);
+  color: #fff;
+  padding: .65rem 1rem;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 3px solid var(--accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.update-bar h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.update-count {
+  font-size: .85rem;
+  color: #eaf6e4;
+  font-weight: 700;
+}
+.update-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.update-banner {
+  position: relative;
+  aspect-ratio: 16 / 6;
+  background: var(--navy);
+  overflow: hidden;
+}
+.update-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.update-tag {
+  position: absolute;
+  left: .85rem;
+  bottom: .75rem;
+  background: #07281d;
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  padding: .2rem .65rem;
+  border-radius: 99px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.update-body {
+  padding: 1.1rem 1.15rem .75rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  flex: 1;
+}
+.update-date {
+  font-size: .85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.update-body h4 {
+  margin: 0;
+  color: var(--heading);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.update-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+.update-controls {
+  padding: .75rem 1.15rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  border-top: 1px solid var(--border);
+}
+.update-read {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  font-size: .92rem;
+}
+.update-arrows {
+  display: flex;
+  gap: .35rem;
+}
+.update-more {
+  text-align: center;
+  font-weight: 700;
+  font-size: .94rem;
+}
+.update-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---- Service card header graphics (3x2 balanced grid) ---- */
+.services-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.card.service {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.service-img {
+  width: 100%;
+  aspect-ratio: 16 / 7.5;
+  object-fit: cover;
+  display: block;
+}
+.service-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  flex: 1;
+}
+.service-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.service-head .icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
 }
 
 /* High contrast mode (AAA-level contrast, retains FDA green/yellow-lime identity) */

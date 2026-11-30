@@ -86,9 +86,30 @@ export const events = [
 ];
 
 export const posts = [
-  { slug: "read-labels", date: "2026-11-21", title: "5 label details to check before you buy supplements", body: "Check the product registration number, manufacturer, expiry date, ingredient list and storage instructions. If any is missing, verify the product using the Verify tool." },
-  { slug: "online-buying", date: "2026-11-08", title: "Buying health products online safely", body: "Prefer sellers who show their license to operate. Screenshot listings, verify the registration number and report suspicious sellers through eSumbong." },
-  { slug: "recall-guide", date: "2026-10-27", title: "What to do when a product is recalled", body: "Stop using the product, keep the packaging, and contact the seller for a refund. Follow the FDA advisory for disposal instructions." },
+  {
+    slug: "read-labels",
+    date: "2026-11-21",
+    title: "5 label details to check before you buy supplements",
+    img: "/images/health-products.jpg",
+    alt: "Medicine bottles, vitamin capsules, a cosmetic jar, and a digital thermometer arranged on a wooden table.",
+    body: "Check the product registration number, manufacturer, expiry date, ingredient list and storage instructions. If any is missing, verify the product using the Verify tool.",
+  },
+  {
+    slug: "online-buying",
+    date: "2026-11-08",
+    title: "Buying health products online safely",
+    img: "/images/consumer-safety.jpg",
+    alt: "A Filipino consumer examining a supplement bottle at a pharmacy counter with a pharmacist assisting.",
+    body: "Prefer sellers who show their license to operate. Screenshot listings, verify the registration number and report suspicious sellers through eSumbong.",
+  },
+  {
+    slug: "recall-guide",
+    date: "2026-10-27",
+    title: "What to do when a product is recalled",
+    img: "/images/hero-pharmacy.jpg",
+    alt: "A Filipino pharmacist inspecting a medicine box inside a bright modern pharmacy.",
+    body: "Stop using the product, keep the packaging, and contact the seller for a refund. Follow the FDA advisory for disposal instructions.",
+  },
 ];
 
 export const drafts = [
