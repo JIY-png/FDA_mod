@@ -3,7 +3,7 @@ import path from "node:path";
 
 export type ForumPost = { id: number; name: string; text: string; date: string };
 export type ConsultationEntry = { votes: { agree: number; disagree: number }; comments: string[] };
-export type Submission = { ref: string; dtn: string; email: string; service: string; subject: string; createdAt: string };
+export type Submission = { ref: string; dtn: string; email: string; service: string; subject: string; photoName?: string; createdAt: string };
 export type FeedbackEntry = { ref: string; name: string; email: string; message: string; createdAt: string };
 
 export type StoreData = {

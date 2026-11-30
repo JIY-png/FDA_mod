@@ -2,13 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
 import { useLang, type Key } from "./i18n";
 import AccessibilityPanel from "./AccessibilityPanel";
 import KeyboardShortcuts from "./KeyboardShortcuts";
-import ReadAloud from "./ReadAloud";
-
-type TextSize = "normal" | "large" | "xlarge";
 
 const nav: { href: string; key: Key }[] = [
   { href: "/", key: "home" },
@@ -44,29 +40,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const [textSize, setTextSize] = useState<TextSize>("normal");
-  const [dark, setDark] = useState(false);
 
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [path]);
-
-  useEffect(() => {
-    const savedSize = localStorage.getItem("text-size") as TextSize | null;
-    if (savedSize === "normal" || savedSize === "large" || savedSize === "xlarge") setTextSize(savedSize);
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") setDark(true);
-    else if (savedTheme === "light") setDark(false);
-    else if (window.matchMedia("(prefers-color-scheme: dark)").matches) setDark(true);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.textSize = textSize;
-    localStorage.setItem("text-size", textSize);
-  }, [textSize]);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
 
   return (
     <>
@@ -90,27 +65,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <button className="btn" type="submit">{t("searchBtn")}</button>
             </form>
             <div className="lang" role="group" aria-label={t("language")}>
-              <button type="button" className="chip" aria-pressed={lang === "en"} onClick={() => setLang("en")} lang="en">English</button>
-              <button type="button" className="chip" aria-pressed={lang === "fil"} onClick={() => setLang("fil")} lang="fil">Filipino</button>
+              <button type="button" className="chip tool-chip" aria-pressed={lang === "en"} onClick={() => setLang("en")} lang="en">English</button>
+              <button type="button" className="chip tool-chip" aria-pressed={lang === "fil"} onClick={() => setLang("fil")} lang="fil">Filipino</button>
             </div>
-            <div className="a11y-tools">
-              <div className="textsize" role="group" aria-label="Text size">
-                <button type="button" className="chip tool-chip" aria-pressed={textSize === "normal"} onClick={() => setTextSize("normal")}>A<span className="sr-only"> default text size</span></button>
-                <button type="button" className="chip tool-chip" aria-pressed={textSize === "large"} onClick={() => setTextSize("large")}>A+<span className="sr-only"> large text size</span></button>
-                <button type="button" className="chip tool-chip" aria-pressed={textSize === "xlarge"} onClick={() => setTextSize("xlarge")}>A++<span className="sr-only"> extra large text size</span></button>
-              </div>
-              <button
-                type="button"
-                className="chip tool-chip theme-btn"
-                aria-pressed={dark}
-                onClick={() => setDark((d) => !d)}
-              >
-                {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-                <span>{dark ? "Light" : "Dark"}</span>
-              </button>
-              <ReadAloud />
-              <AccessibilityPanel onOpenShortcuts={() => setShortcutsOpen(true)} />
-            </div>
+            <AccessibilityPanel onOpenShortcuts={() => setShortcutsOpen(true)} />
           </div>
         </div>
         <div className="navbar">
@@ -191,6 +149,3 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     </>
   );
 }
-
-
-
