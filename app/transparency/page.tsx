@@ -16,7 +16,7 @@ const items = [
 export default function Transparency() {
   return (
     <>
-      <PageHead title="Transparency Seal" sub="Required public disclosures, in accessible HTML." />
+      <PageHead title="Transparency Seal" sub="Official FDA public disclosures, mandate, budgets, and performance reports." />
       <Section id="seal" title="Disclosures">
         <div className="grid">
           {items.map(([t, d, h]) => (

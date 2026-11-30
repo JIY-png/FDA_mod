@@ -166,7 +166,7 @@ export default function FdaUpdates() {
       <div className="container">
         <h2 className="title" id="updates-h">Regulatory Updates &amp; Procurement</h2>
         <p className="sub">
-          Clean, high-contrast cards with manual navigation—no overlapping poster text or auto-rotating carousels.
+          Stay updated with the latest FDA circulars, open public consultations, and procurement notices.
         </p>
         <div className="updates-grid">
           {columns.map((col) => (
