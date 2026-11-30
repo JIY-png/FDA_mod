@@ -97,8 +97,9 @@ nav a[aria-current="page"] { background: var(--navy); color: #fff; }
 /* hero */
 .hero { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 3rem 0 4rem; }
 .hero h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0 .5rem; }
-.hero p { max-width: 60ch; margin: 0 0 1.5rem; color: #eaf6e4; }
+.hero-top p { max-width: 60ch; margin: 0 0 1.5rem; color: #eaf6e4; }
 .verify { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,.2); border: 1px solid var(--border); }
+.verify p { color: var(--text); }
 .verify h2 { margin: 0 0 .25rem; color: var(--heading); font-size: 1.25rem; }
 .verify .hint { color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
 .row { display: flex; gap: .75rem; flex-wrap: wrap; }
@@ -131,6 +132,7 @@ input[type="text"], input[type="password"], select, textarea { width: 100%; min-
 .badge.bad { background: var(--badge-bad-bg); color: var(--badge-bad-fg); }
 .badge.warn { background: var(--badge-warn-bg); color: var(--badge-warn-fg); }
 .notice { border-left: 6px solid var(--red); background: var(--notice-bg); color: var(--text); padding: 1rem; border-radius: 8px; }
+.notice p, .card .notice p { color: var(--text); }
 .notice ul { margin: .5rem 0 0; padding-left: 1.2rem; }
 
 /* sections */
@@ -193,12 +195,12 @@ fieldset { border: 2px solid var(--border); border-radius: 10px; padding: .75rem
 legend { font-weight: 700; color: var(--heading); padding: 0 .4rem; }
 label.inline { display: inline-flex; gap: .5rem; align-items: center; font-weight: 400; margin-right: 1rem; min-height: 44px; color: var(--text); }
 input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; }
-.err { color: var(--red); font-weight: 700; margin: 0; }
-.muted { color: var(--muted); }
+.err, .card p.err { color: var(--red); font-weight: 700; margin: 0; }
+.muted, .card p.muted { color: var(--muted); }
 .notice.ok { border-left-color: var(--green); background: var(--notice-ok-bg); }
 .map { width: 100%; height: 360px; border: 2px solid var(--border); border-radius: var(--radius); }
 .video { width: 100%; max-width: 720px; background: #000; border-radius: var(--radius); aspect-ratio: 16/9; }
-.sig { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.8rem; margin: 0 0 .5rem; color: var(--heading); }
+.sig, .card p.sig { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1.8rem; margin: 0 0 .5rem; color: var(--heading); }
 .chat { max-width: 640px; }
 .chatlog { border: 2px solid var(--border); border-radius: 10px; background: var(--surface); padding: .75rem; height: 220px; overflow: auto; margin-bottom: .75rem; }
 .chatlog p { margin: .25rem 0; } .chatlog .you { text-align: right; }
